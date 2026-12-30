@@ -1,0 +1,58 @@
+/* Emirates Excellence. Colours are taken from the logo. */
+:root {
+  --night: #091330;
+  --navy: #142a60;
+  --white: #f3f6fb;
+  --silver: #b4bdcc;
+  --gutter: clamp(1.375rem, 5vw, 5rem);
+  --display: "Marcellus", "Times New Roman", serif;
+  --text: "Instrument Sans", system-ui, sans-serif;
+}
+:lang(ar) {
+  --display: "Noto Naskh Arabic", "Times New Roman", serif;
+  --text: "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--night); -webkit-text-size-adjust: 100%; }
+body {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  overflow-x: hidden;
+  background: linear-gradient(var(--night), var(--navy));
+  color: var(--white);
+  font: 400 1.0625rem/1.65 var(--text);
+}
+#globe { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+header, main, footer { position: relative; z-index: 1; padding-inline: var(--gutter); }
+
+header { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: clamp(1.25rem, 3.5vh, 2.5rem); }
+.logo { display: block; width: clamp(11.5rem, 21vw, 19rem); height: auto; }
+.lang { color: var(--white); text-decoration: none; padding: .625rem 0; }
+.lang:lang(ar) { font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; }
+
+main { align-self: center; padding-block: 2rem 3rem; }
+h1 { max-width: 11em; font: 400 clamp(2.5rem, 5.4vw, 5rem)/1.08 var(--display); text-wrap: balance; }
+.lead { max-width: 30rem; margin-top: 1.5rem; color: #d5dbe7; font-size: 1.125rem; text-wrap: pretty; }
+.soon { margin-top: 1.5rem; font: 400 clamp(1.375rem, 2.2vw, 1.75rem)/1.4 var(--display); }
+:lang(ar) h1 { max-width: 7.5em; font-weight: 500; line-height: 1.4; }
+:lang(ar) .soon { font-weight: 500; line-height: 1.7; }
+
+/* The tapered line that splits the logo, across the whole page */
+.horizon { position: relative; z-index: 1; height: 5px; margin-inline: calc(var(--gutter) / 2); background: var(--white); clip-path: polygon(0 50%, 50% 0, 100% 50%, 50% 100%); }
+
+footer { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 3rem; min-height: 24vh; padding-block: 2rem clamp(1.25rem, 3.5vh, 2.5rem); }
+.contact { align-self: flex-start; }
+.contact p { color: var(--silver); }
+.contact a { display: inline-block; padding-block: .25rem; color: var(--white); font: 400 clamp(1.25rem, 2.2vw, 1.75rem)/1.4 "Marcellus", serif; text-decoration: underline; text-decoration-color: var(--silver); text-decoration-thickness: 1px; text-underline-offset: .3em; }
+.contact a:hover, .lang:hover { text-decoration: underline; text-decoration-color: var(--white); text-underline-offset: .3em; }
+a:focus-visible { outline: 2px solid var(--white); outline-offset: 5px; }
+.rights { color: var(--silver); font-size: .875rem; }
+
+@media (max-width: 900px) {
+  main { align-self: start; padding-block: 1.25rem calc(min(44vw, 19rem) + 2.5rem); }
+  h1 { font-size: clamp(2.375rem, 10.5vw, 3.5rem); }
+  .lead { margin-top: 1.125rem; font-size: 1.0625rem; }
+}
